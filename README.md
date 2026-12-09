@@ -21,6 +21,15 @@ A responsive Flask web app that simulates five collaborating travel-planning age
 
 4. Open <http://127.0.0.1:5000>.
 
+## Deploy on Render
+
+1. Push this project to GitHub.
+2. In Render, choose **New +** → **Blueprint** and connect the GitHub repository.
+3. Render reads `render.yaml` to install dependencies and start the Flask app with Gunicorn. Confirm the settings and create the service.
+4. When the deployment finishes, open the `.onrender.com` URL shown in the Render dashboard.
+
+The free web service may spin down after inactivity, so its first request after a pause can take longer. No environment variables or external services are required.
+
 ## How it works
 
 - The browser validates the form and submits trip details to `POST /api/plan`.
