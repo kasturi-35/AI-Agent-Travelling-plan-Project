@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Build a thoughtful, personalized India trip with a team of travel-planning agents.">
+  <title>Roamwise — Your trip, thoughtfully planned</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Roamwise home"><span class="brand-mark">r</span>roamwise<span class="brand-dot">.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="navigation" id="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#plan">Plan trip</a><a href="#destinations">Destinations</a><a href="#about">About</a>
+    </nav>
+    <a class="nav-cta" href="#plan">Start planning <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL TRAVEL CREW</div>
+        <h1>Less planning.<br><span>More wandering.</span></h1>
+        <p>Five thoughtful travel agents. One trip that feels like yours. Tell us what you love — we’ll take it from there.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#plan">Plan my trip <span>↗</span></a><a class="text-link" href="#how">See how it works <span>↓</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>✦</span><span>☼</span><span>⌁</span></div><span>Made for curious travellers</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a sunset over a mountain lake">
+        <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="water"></div><div class="art-label"><span>✳</span><div><strong>Your next chapter</strong><small>Starts somewhere new</small></div></div>
+        <span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✦</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="how">
+      <span>YOUR TRIP, MADE PERSONAL</span><div><i>01</i> You share the details</div><b>→</b><div><i>02</i> Agents work together</div><b>→</b><div><i>03</i> Your plan comes together</div>
+    </section>
+
+    <section class="planner-section" id="plan">
+      <div class="section-heading">
+        <div><div class="eyebrow">A LITTLE ABOUT YOUR TRIP</div><h2>Where to next?</h2></div>
+        <p>Every good trip starts with a little daydreaming.<br>Fill us in — we’ll handle the details.</p>
+      </div>
+      <div class="planner-grid">
+        <form class="trip-form card" id="tripForm" novalidate>
+          <div class="form-heading"><span class="step-badge">01</span><div><h3>The essentials</h3><p>The who, where & when of it all</p></div></div>
+          <div class="field-grid">
+            <label class="field field-wide">Starting from<input name="origin" placeholder="e.g. Bengaluru" required maxlength="80"><span class="field-error"></span></label>
+            <label class="field field-wide">Dreaming of <span class="optional">OPTIONAL</span><input name="destination" placeholder="Leave blank for a surprise destination" maxlength="80"><span class="field-error"></span></label>
+            <label class="field">Leaving on<input name="start_date" type="date" required><span class="field-error"></span></label>
+            <label class="field">Coming back<input name="end_date" type="date" required><span class="field-error"></span></label>
+            <label class="field">Your total budget<input name="budget" type="number" min="1000" max="100000000" placeholder="₹ 50,000" required><span class="field-error"></span></label>
+            <label class="field">Travellers<input name="travelers" type="number" min="1" max="20" value="2" required><span class="field-error"></span></label>
+          </div>
+          <div class="form-divider"></div>
+          <div class="form-heading compact"><span class="step-badge">02</span><div><h3>Make it your kind of trip</h3><p>We’ll shape the little details around you</p></div></div>
+          <label class="field">What’s the vibe?
+            <select name="travel_type"><option>Adventure</option><option>Relaxation</option><option selected>Family</option><option>Friends</option><option>Solo</option></select>
+          </label>
+          <div class="field-grid preferences">
+            <label class="field">A place to stay<select name="accommodation"><option>Budget</option><option selected>Mid-range</option><option>Luxury</option></select></label>
+            <label class="field">Getting there<select name="transport"><option selected>Train</option><option>Flight</option><option>Bus</option><option>Car</option></select></label>
+          </div>
+          <div class="form-error" id="formError" role="alert"></div>
+          <button type="submit" class="button button-green submit-button" id="submitButton">Bring my trip to life <span>↗</span></button>
+          <p class="form-footnote"><span>✳</span> Thoughtful estimates, never made-up live prices.</p>
+        </form>
+
+        <aside class="side-column">
+          <div class="side-note card"><span class="note-icon">✿</span><h3>Thoughtfully planned.<br>Never cookie-cutter.</h3><p>Your budget, travel style and wish list — all in the same conversation.</p><div class="note-stats"><div><strong>5</strong><small>planning agents</small></div><div><strong>1</strong><small>trip that’s yours</small></div></div></div>
+          <div class="destination-teaser" id="destinations"><div class="teaser-image"><span class="teaser-tag">A LITTLE INSPIRATION</span><span class="teaser-title">Find your<br>somewhere.</span></div><p>Hillside mornings, slow coastal afternoons, or a city full of stories.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results-section hidden" id="results" aria-live="polite">
+      <div class="results-heading"><div><div class="eyebrow">YOUR TRAVEL CREW HAS BEEN BUSY</div><h2>Your trip, taking shape.</h2></div><div class="result-actions"><button class="button button-outline" id="regenerateButton">↻ Regenerate itinerary</button><button class="button button-dark" id="downloadButton">↓ Download PDF</button></div></div>
+      <div class="workflow-heading">
+        <div class="eyebrow">THE PLANNING WORKFLOW</div>
+        <p>Each agent completes one part of your plan, then passes its work to the next.</p>
+      </div>
+      <ol class="agent-row" id="agentRow" aria-label="Travel planning agent workflow"></ol>
+      <div id="planContent"></div>
+    </section>
+
+    <section class="about-section" id="about"><div class="about-mark">r.</div><div><div class="eyebrow">A MORE HUMAN KIND OF PLANNING</div><h2>Good trips don’t need<br>to feel like homework.</h2><p>Roamwise brings destination ideas, budget maths, stays and daily plans into one calm, collaborative place. Our sample estimates are here to help you dream and compare — always check current details before you book.</p></div><a class="text-link" href="#plan">Let’s get started <span>↗</span></a></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">r</span>roamwise<span class="brand-dot">.</span></a><span>Made for the long way round. <span>© 2026 Roamwise</span></span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
